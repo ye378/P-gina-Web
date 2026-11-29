@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TecNM Tuxtepec | Portal académico</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/mystyle.css">
+<style>
+:root{
+  --tec-blue:#0756a6;
+  --tec-blue-2:#0b74d1;
+  --tec-cyan:#00a7d8;
+  --ink:#16324f;
+  --soft:#f4f8fc;
+}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff}
+.topbar{background:#063c76;color:#fff}
+.navbar{background:linear-gradient(100deg,#064b92,#0876ce)!important}
+.navbar-brand{letter-spacing:.2px}
+.nav-link{transition:.25s}
+.nav-link:hover{transform:translateY(-2px);color:#fff!important}
+
+.hero{
+  position:relative;overflow:hidden;color:#fff;
+  background:
+    radial-gradient(circle at 80% 20%,rgba(0,190,255,.35),transparent 25%),
+    radial-gradient(circle at 10% 80%,rgba(255,255,255,.14),transparent 25%),
+    linear-gradient(135deg,#063b78 0%,#0875cf 55%,#00a7d8 100%);
+}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;filter:blur(2px);opacity:.35;animation:float 8s ease-in-out infinite}
+.hero:before{width:220px;height:220px;background:#fff;right:-70px;top:-80px}
+.hero:after{width:150px;height:150px;background:#7ee8ff;left:-60px;bottom:-50px;animation-delay:1.5s}
+.hero .container{position:relative;z-index:2}
+.hero h1{font-size:clamp(2.4rem,5vw,4.4rem);line-height:1.03;text-shadow:0 8px 25px rgba(0,0,0,.18)}
+.hero .lead{max-width:720px;color:rgba(255,255,255,.9)}
+.hero-card{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(12px);transition:.35s}
+.hero-card:hover{transform:translateY(-8px);background:rgba(255,255,255,.2)}
+.hero-icon{font-size:5rem;animation:float 4s ease-in-out infinite}
+.btn-hero{border-radius:999px;padding:.8rem 1.35rem;font-weight:700}
+.section-kicker{color:var(--tec-blue-2);font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.78rem}
+.section-title{position:relative;display:inline-block}
+.section-title:after{content:"";display:block;width:55%;height:4px;border-radius:10px;background:linear-gradient(90deg,var(--tec-cyan),transparent);margin-top:8px}
+
+.stat-strip{margin-top:-30px;position:relative;z-index:5}
+.stat-card{background:#fff;border:0;border-radius:18px;box-shadow:0 12px 35px rgba(16,65,110,.12);transition:.3s}
+.stat-card:hover{transform:translateY(-7px)}
+.stat-number{font-size:2rem;font-weight:900;color:var(--tec-blue)}
+.news-img{height:145px;display:flex;align-items:center;justify-content:center;font-size:4rem;color:#fff;position:relative;overflow:hidden}
+.news-img:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(255,255,255,.2))}
+.img-one{background:linear-gradient(135deg,#168b63,#35c98e)}
+.img-two{background:linear-gradient(135deg,#0756a6,#19a9e8)}
+.img-three{background:linear-gradient(135deg,#7453b8,#b982ee)}
+.news-card{border:0;border-radius:18px;overflow:hidden;transition:.35s;box-shadow:0 8px 25px rgba(18,65,105,.09)}
+.news-card:hover{transform:translateY(-9px);box-shadow:0 18px 42px rgba(18,65,105,.17)}
+.news-card .card-body{padding:1.35rem}
+.career{height:100%;background:#fff;border:1px solid #e4edf5;box-shadow:0 6px 20px rgba(20,70,110,.06);transition:.3s;cursor:pointer}
+.career:hover{transform:translateY(-5px);border-color:#7bc8ef;box-shadow:0 12px 28px rgba(10,103,177,.12)}
+.career span{font-size:2rem;display:block;margin-bottom:.45rem}
+.career strong{display:block;color:#174b7a}
+.career small{display:block;color:#6d7f90;margin-top:.25rem}
+.quick{background:#fff;border:1px solid #e2ebf4;transition:.3s;cursor:pointer}
+.quick:hover{background:#eef8ff;transform:scale(1.03);border-color:#9bd7f5}
+.quick .quick-icon{font-size:2rem}
+.contact-box{background:linear-gradient(145deg,#f1f8ff,#fff);border:1px solid #dceaf6}
+.footer{background:#062f5b;color:#dbeeff}
+.reveal{opacity:0;transform:translateY(25px);transition:.7s ease}
+.reveal.show{opacity:1;transform:none}
+.pulse-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#20d37a;box-shadow:0 0 0 0 rgba(32,211,122,.6);animation:pulse 1.8s infinite;margin-right:6px}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:#35d6ff;z-index:2000}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(32,211,122,0)}100%{box-shadow:0 0 0 0 rgba(32,211,122,0)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar py-2">
+    <div class="container d-flex justify-content-between align-items-center small">
+      <span>Instituto Tecnológico de Tuxtepec</span><span>TecNM • Comunidad tecnológica</span>
+    </div>
+  </div>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#inicio">🎓 TecNM Tuxtepec</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#noticias">Noticias</a></li>
+          <li class="nav-item"><a class="nav-link" href="#oferta">Oferta académica</a></li>
+          <li class="nav-item"><a class="nav-link" href="#enlaces">Enlaces</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="inicio">
+  <section class="hero py-5">
+    <div class="container py-4">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <span class="badge rounded-pill bg-light text-primary px-3 py-2 mb-3"><span class="pulse-dot"></span>Portal académico</span>
+          <h1 class="display-4 fw-bold">Instituto Tecnológico de Tuxtepec</h1>
+          <p class="lead">Un portal web académico inspirado en la estructura informativa del sitio oficial, desarrollado con HTML, CSS y Bootstrap.</p>
+          <a class="btn btn-light btn-lg btn-hero me-2 text-primary" href="#noticias">Ver noticias ✨</a>
+          <a class="btn btn-outline-light btn-lg btn-hero" href="#oferta">Conocer carreras</a>
+        </div>
+        <div class="col-lg-5">
+          <div class="hero-card shadow-lg p-4 rounded-4">
+            <div class="hero-icon">🏫</div>
+            <h3 class="fw-bold">Orgullo TecNM</h3>
+            <p class="mb-0">Educación superior tecnológica, innovación y formación profesional en la región de Tuxtepec.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stat-strip">
+    <div class="container">
+      <div class="row g-3">
+        <div class="col-6 col-lg-3 reveal"><div class="stat-card p-3 text-center h-100"><div class="stat-number" data-count="4">0</div><small class="text-secondary">Carreras mostradas</small></div></div>
+        <div class="col-6 col-lg-3 reveal"><div class="stat-card p-3 text-center h-100"><div class="stat-number" data-count="3">0</div><small class="text-secondary">Noticias destacadas</small></div></div>
+        <div class="col-6 col-lg-3 reveal"><div class="stat-card p-3 text-center h-100"><div class="stat-number" data-count="4">0</div><small class="text-secondary">Accesos rápidos</small></div></div>
+        <div class="col-6 col-lg-3 reveal"><div class="stat-card p-3 text-center h-100"><div class="stat-number">24/7</div><small class="text-secondary">Portal disponible</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="noticias" class="py-5 bg-light">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-end mb-4"><div><span class="section-kicker">Actualidad</span><h2 class="fw-bold mb-1 section-title">Noticias destacadas</h2><p class="text-secondary mb-0">Ejemplo de tarjetas informativas para un portal institucional.</p></div><span class="badge text-bg-success">2026</span></div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4"><article class="card h-100 news-card reveal"><div class="news-img img-one">🌱</div><div class="card-body"><span class="badge text-bg-success mb-2">Comunidad</span><h3 class="h5 fw-bold">Jornada de reforestación</h3><p class="card-text">La comunidad tecnológica participa en actividades de cuidado ambiental y recuperación de espacios naturales.</p><button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modal1">Leer más</button></div></article></div>
+        <div class="col-md-6 col-lg-4"><article class="card h-100 news-card reveal"><div class="news-img img-two">💻</div><div class="card-body"><span class="badge text-bg-primary mb-2">Académico</span><h3 class="h5 fw-bold">Capacitación y actualización</h3><p class="card-text">Se impulsan cursos y actividades para fortalecer las competencias de docentes y estudiantes.</p><button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modal2">Leer más</button></div></article></div>
+        <div class="col-md-6 col-lg-4"><article class="card h-100 news-card reveal"><div class="news-img img-three">🎓</div><div class="card-body"><span class="badge text-bg-warning mb-2">Institucional</span><h3 class="h5 fw-bold">Inicio del semestre</h3><p class="card-text">La institución da la bienvenida a su comunidad estudiantil al nuevo periodo académico.</p><button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modal3">Leer más</button></div></article></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="oferta" class="py-5">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-5"><span class="section-kicker">Formación profesional</span><h2 class="fw-bold section-title">Oferta académica</h2><p class="text-secondary">Ejemplo de una sección para mostrar las carreras disponibles en el instituto.</p><div class="alert alert-primary" role="alert"><strong>Consulta académica:</strong> revisa convocatorias y requisitos en los medios oficiales de la institución.</div></div>
+        <div class="col-lg-7"><div class="row g-3">
+          <div class="col-sm-6 reveal"><div class="career p-3 rounded-3"><span>💻</span><strong>Ingeniería en Sistemas Computacionales</strong><small>Software y tecnologías de información</small></div></div>
+          <div class="col-sm-6 reveal"><div class="career p-3 rounded-3"><span>🏗️</span><strong>Ingeniería Civil</strong><small>Infraestructura y construcción</small></div></div>
+          <div class="col-sm-6 reveal"><div class="career p-3 rounded-3"><span>⚡</span><strong>Ingeniería Electromecánica</strong><small>Automatización y sistemas eléctricos</small></div></div>
+          <div class="col-sm-6 reveal"><div class="career p-3 rounded-3"><span>📊</span><strong>Ingeniería en Gestión Empresarial</strong><small>Administración e innovación</small></div></div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="enlaces" class="py-5 bg-light"><div class="container"><div class="row g-4"><div class="col-lg-6"><h2 class="fw-bold section-title">Sitios de interés</h2><p class="text-secondary">Accesos de ejemplo para complementar el portal institucional.</p><div class="list-group shadow-sm"><a class="list-group-item list-group-item-action" href="https://www.tecnm.mx/" target="_blank">🌐 Tecnológico Nacional de México</a><a class="list-group-item list-group-item-action" href="https://www.tuxtepec.tecnm.mx/" target="_blank">🏫 Sitio oficial del TecNM Tuxtepec</a><a class="list-group-item list-group-item-action" href="#contacto">📩 Contacto institucional</a></div></div><div class="col-lg-6"><h2 class="fw-bold">Acceso rápido</h2><div class="row g-3"><div class="col-6 reveal"><div class="quick p-4 rounded-3 text-center">📚<br><strong>Estudiantes</strong></div></div><div class="col-6 reveal"><div class="quick p-4 rounded-3 text-center">👩‍🏫<br><strong>Docentes</strong></div></div><div class="col-6 reveal"><div class="quick p-4 rounded-3 text-center">📢<br><strong>Convocatorias</strong></div></div><div class="col-6 reveal"><div class="quick p-4 rounded-3 text-center">📅<br><strong>Calendario</strong></div></div></div></div></div></div></section>
+
+  <section id="contacto" class="py-5"><div class="container"><div class="row g-4"><div class="col-lg-6"><span class="section-kicker">Contacto</span><h2 class="fw-bold">Ponte en contacto</h2><p class="text-secondary">Ejemplo de formulario creado con componentes de Bootstrap.</p><form onsubmit="event.preventDefault(); document.getElementById('mensaje').classList.remove('d-none');"><div class="mb-3"><label class="form-label">Nombre</label><input class="form-control" required></div><div class="mb-3"><label class="form-label">Correo electrónico</label><input type="email" class="form-control" required></div><div class="mb-3"><label class="form-label">Mensaje</label><textarea class="form-control" rows="4" required></textarea></div><button class="btn btn-primary">Enviar mensaje</button><div id="mensaje" class="alert alert-success mt-3 d-none">Mensaje de demostración enviado correctamente.</div></form></div><div class="col-lg-6"><div class="contact-box p-4 rounded-4 h-100"><h3 class="h4 fw-bold">Instituto Tecnológico de Tuxtepec</h3><p>Calzada Dr. Víctor Bravo Ahuja, Tuxtepec, Oaxaca.</p><hr><p class="mb-1"><strong>Teléfono:</strong> (287) 875-6191</p><p><strong>Correo:</strong> cyd_tuxtepec@tecnm.mx</p><p class="small text-secondary mb-0">Esta página es una práctica académica inspirada en el portal institucional.</p></div></div></div></div></section>
+</main>
+
+<footer class="footer py-4"><div class="container d-flex flex-column flex-md-row justify-content-between gap-2"><span>© 2026 Práctica de Programación Web (A)</span><span>Elaborado por: Ambrosio Bautista Yered Yair</span></div></footer>
+
+<div class="modal fade" id="modal1" tabindex="-1"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h5 class="modal-title">Jornada de reforestación</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body">Ejemplo de una noticia institucional: actividades ambientales realizadas por estudiantes, docentes y personal para fortalecer la responsabilidad social.</div></div></div></div>
+<div class="modal fade" id="modal2" tabindex="-1"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h5 class="modal-title">Capacitación y actualización</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body">El portal puede presentar cursos, talleres y actividades de formación continua mediante tarjetas y ventanas modales.</div></div></div></div>
+<div class="modal fade" id="modal3" tabindex="-1"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h5 class="modal-title">Inicio del semestre</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body">Esta sección muestra cómo un sitio institucional puede comunicar avisos importantes a la comunidad estudiantil.</div></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+(() => {
+  const progress = document.createElement('div');
+  progress.id = 'progress';
+  document.body.prepend(progress);
+
+  const reveal = () => {
+    document.querySelectorAll('.reveal').forEach(el => {
+      if (el.getBoundingClientRect().top < window.innerHeight - 60) el.classList.add('show');
+    });
+  };
+
+  const counters = document.querySelectorAll('[data-count]');
+  const animateCounters = () => {
+    counters.forEach(el => {
+      if (el.dataset.done) return;
+      if (el.getBoundingClientRect().top < window.innerHeight - 40) {
+        el.dataset.done = '1';
+        const target = Number(el.dataset.count);
+        let n = 0;
+        const step = Math.max(1, Math.ceil(target / 20));
+        const timer = setInterval(() => {
+          n += step;
+          if (n >= target) { n = target; clearInterval(timer); }
+          el.textContent = n;
+        }, 45);
+      }
+    });
+  };
+
+  const scrollFx = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+    reveal();
+    animateCounters();
+  };
+
+  window.addEventListener('scroll', scrollFx, {passive:true});
+  window.addEventListener('load', scrollFx);
+
+  document.querySelectorAll('.career, .quick').forEach(card => {
+    card.addEventListener('click', () => {
+      card.animate(
+        [{transform:'scale(1)'},{transform:'scale(.97)'},{transform:'scale(1)'}],
+        {duration:220}
+      );
+    });
+  });
+})();
+</script>
+
+</body></html>
